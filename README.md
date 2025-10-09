@@ -1,75 +1,80 @@
-# Travail à faire (Compte Rendu) - template
-
-> [!WARNING]  
-> Instructions to complete and submit this assignment.
+# Travail à faire (Compte Rendu)
 
 ## Créer et exécuter une application
 
-* App description here. What to do here.
+* Cette application Android permet de gérer une liste de mots stockés dans une base de données SQLite locale.
+* L'utilisateur peut ajouter, modifier et supprimer des mots via une interface RecyclerView.
 
 ## Répondre à ces questions
 
 ### **Question 1**
 
-**Q1.** Question here
+**Q1.** Quelle API moderne remplace la méthode dépréciée `startActivityForResult()` pour lancer une activité et récupérer un résultat ?
 
 📋 **A1.** Choisissez-en un:
 
-* [ ] **(a)** `answer1`
-* [ ] **(b)** `answer2`
-* [ ] **(c)** `answer3`
-* [ ] **(d)** `answer4`
+* [ ] **(a)** `ActivityResultLauncher` avec `registerForActivityResult()`
+* [ ] **(b)** `IntentResultManager` avec `launchActivity()`
+* [ ] **(c)** `ActivityManager` avec `startForResult()`
+* [ ] **(d)** `ResultCallback` avec `executeActivity()`
 
 ### **Question 2**
 
-**Q2.** Question here
+**Q2.** Dans le pattern ViewHolder du RecyclerView, quel est le rôle principal de la classe `WordViewHolder` ?
 
 📋 **A2.** Choisissez-en un:
 
-* [ ] **(a)** `answer1`
-* [ ] **(b)** `answer2`
-* [ ] **(c)** `answer3`
-* [ ] **(d)** `answer4`
+* [ ] **(a)** Gérer la base de données SQLite
+* [ ] **(b)** Contenir les références aux vues d'un élément de la liste pour éviter les appels répétés à `findViewById()`
+* [ ] **(c)** Créer de nouvelles instances d'activités
+* [ ] **(d)** Gérer les animations de transition entre activités
 
 ### **Question 3**
 
-**Q3.** Question here
+**Q3.** Quelle méthode de `RecyclerView.Adapter` est appelée pour déterminer le nombre d'éléments à afficher dans la liste ?
 
 📋 **A3.** Choisissez-en un:
 
-* [ ] **(a)** answer1
-* [ ] **(b)** answer2
-* [ ] **(c)** answer3
-* [ ] **(d)** answer4
+* [ ] **(a)** `onCreateViewHolder()`
+* [ ] **(b)** `onBindViewHolder()`
+* [ ] **(c)** `getItemCount()`
+* [ ] **(d)** `getViewType()`
 
 ### **Question 4**
 
-**Q4.** Question here
+**Q4.** Dans `EditWordActivity`, comment les données sont-elles retournées à l'activité appelante (`MainActivity`) ?
 
 ```java
-HelloWorld{
-    public static void main(String[] args) {
-        System.out.println("Hello World");
-    }
+public void returnReply(View view) {
+    String word = ((EditText) findViewById(R.id.edit_word)).getText().toString();
+    Intent replyIntent = new Intent();
+    replyIntent.putExtra(EXTRA_REPLY, word);
+    replyIntent.putExtra(WordListAdapter.EXTRA_ID, mId);
+    setResult(RESULT_OK, replyIntent);
+    finish();
 }
 ```
 
-More description here.
-
 📋 **A4.** Choisissez-en un:
 
-* [ ] **(a)** answer1
-* [ ] **(b)** answer2
-* [ ] **(c)** answer3
-* [ ] **(d)** answer4
-* [ ] **(e)** answer5
-* [ ] **(f)** answer6
+* [ ] **(a)** Via un `Bundle` passé dans le constructeur de `MainActivity`
+* [ ] **(b)** Via un `Intent` contenant des extras, avec `setResult()` avant d'appeler `finish()`
+* [ ] **(c)** Via une variable statique partagée entre les deux activités
+* [ ] **(d)** Via une base de données SQLite temporaire
+* [ ] **(e)** Via un fichier SharedPreferences
+* [ ] **(f)** Via un callback interface implémenté par `MainActivity`
 
-## Notes
+### **Question 5**
 
-> [!NOTE]  
->
-> Note here
+**Q5.** Dans Android, quelle(s) méthode(s) de la classe `SQLiteOpenHelper` DOIT/DOIVENT être implémentée(s) obligatoirement pour gérer une base de données SQLite ?
+
+📋 **A5.** Choisissez-en un:
+
+* [ ] **(a)** Uniquement `onCreate()`
+* [ ] **(b)** Uniquement `onUpgrade()`
+* [ ] **(c)** `onCreate()` et `onUpgrade()`
+* [ ] **(d)** `onCreate()`, `onUpgrade()` et `onDowngrade()`
+* [ ] **(e)** `onCreate()`, `onOpen()` et `onConfigure()`
 
 ## Dépannage
 
