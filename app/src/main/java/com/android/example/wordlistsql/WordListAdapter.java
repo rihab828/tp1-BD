@@ -31,6 +31,10 @@ import androidx.recyclerview.widget.RecyclerView;
  */
 public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordViewHolder> {
 
+    public WordListAdapter(MainActivity context, LayoutInflater mInflater) {
+        this.mInflater = mInflater;
+    }
+
     /** Custom view holder with a text view and two buttons. */
     static class WordViewHolder extends RecyclerView.ViewHolder {
         public final TextView wordItemView;
@@ -46,6 +50,7 @@ public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordVi
     }
 
     private static final String TAG = WordListAdapter.class.getSimpleName();
+    WordListOpenHelper mDB;
 
     public static final String EXTRA_ID = "ID";
     public static final String EXTRA_WORD = "WORD";
@@ -53,9 +58,10 @@ public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordVi
     private final LayoutInflater mInflater;
     Context mContext;
 
-    public WordListAdapter(Context context) {
+    public WordListAdapter(Context context, WordListOpenHelper db) {
         mInflater = LayoutInflater.from(context);
         mContext = context;
+        mDB = db;
     }
 
     @NonNull
@@ -67,12 +73,34 @@ public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.WordVi
 
     @Override
     public void onBindViewHolder(WordViewHolder holder, int position) {
-        holder.wordItemView.setText("placeholder");
+        WordItem current = mDB.query(position);
+        holder.wordItemView.setText(current.getWord());
+        // Conserver une référence au détenteur de la vue pour l'écouteur de clic
+        final WordViewHolder h = holder ; // doit être final pour être utilisé dans le rappel
+
+// Attacher un écouteur de clic au bouton SUPPRIMER.
+        holder.delete_button.setOnClickListener(
+                new MyButtonOnClickListener(current.getId(), null) {
+
+                    @Override
+                    public void onClick(View v ) {
+                        int deleted = mDB.delete(id);
+                        if (deleted >= 0)
+                            notifyItemRemoved(h.getBindingAdapterPosition());
+                    }
+                });
+
+
     }
 
     @Override
+
     public int getItemCount() {
+        return (int) mDB.count();
+
         // Placeholder so we can see some mock data.
-        return 10;
+
     }
+
+
 }
