@@ -232,7 +232,7 @@ jobs:
         # https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions#using-secrets-in-a-workflow
         # Define ANSWERS_SECRET_PASSPHRASE under your org secrets
         env:
-          ANSWERS_SECRET_PASSPHRASE: ${{ secrets.ANSWERS_SECRET_PASSPHRASE }}
+          ANSWERS_SECRET_PASSPHRASE: ${{ secrets.ANSWERS_SECRET_PASSPHRASE_WEB }}
         run: |
           echo "#!/bin/sh" > setenv.sh
           echo "export ANSWERS_SECRET_PASSPHRASE=\"$ANSWERS_SECRET_PASSPHRASE\"" >> setenv.sh
