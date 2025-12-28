@@ -76,6 +76,61 @@ public void returnReply(View view) {
 * [ ] **(d)** `onCreate()`, `onUpgrade()` et `onDowngrade()`
 * [ ] **(e)** `onCreate()`, `onOpen()` et `onConfigure()`
 
+### **Question 6**
+
+**Q6.** Dans la méthode `onBindViewHolder()` du `RecyclerView.Adapter`, quel est le paramètre `position` ?
+
+📋 **A6.** Choisissez-en un:
+
+* [ ] **(a)** L'identifiant unique de la vue dans le RecyclerView
+* [ ] **(b)** L'index de l'élément dans l'ensemble de données (dataset) à afficher
+* [ ] **(c)** La position physique en pixels de l'élément sur l'écran
+* [ ] **(d)** Le nombre total d'éléments dans la liste
+
+### **Question 7**
+
+**Q7.** Quelle méthode du cycle de vie d'une Activity est appelée lorsque l'activité devient visible pour l'utilisateur ?
+
+📋 **A7.** Choisissez-en un:
+
+* [ ] **(a)** `onCreate()`
+* [ ] **(b)** `onStart()`
+* [ ] **(c)** `onResume()`
+* [ ] **(d)** `onRestart()`
+
+### **Question 8**
+
+**Q8.** Comment récupérer une valeur String passée via un Intent avec la clé `"EXTRA_WORD"` dans l'activité de destination ?
+
+📋 **A8.** Choisissez-en un:
+
+* [ ] **(a)** `getIntent().getString("EXTRA_WORD")`
+* [ ] **(b)** `getIntent().getStringExtra("EXTRA_WORD")`
+* [ ] **(c)** `getIntent().getExtras().getString("EXTRA_WORD")`
+* [ ] **(d)** Les réponses **(b)** et **(c)** sont correctes
+
+### **Question 9**
+
+**Q9.** Quel `LayoutManager` est utilisé pour afficher les éléments d'un RecyclerView en une seule colonne verticale ?
+
+📋 **A9.** Choisissez-en un:
+
+* [ ] **(a)** `GridLayoutManager`
+* [ ] **(b)** `LinearLayoutManager` avec orientation `VERTICAL`
+* [ ] **(c)** `StaggeredGridLayoutManager`
+* [ ] **(d)** `FlexboxLayoutManager`
+
+### **Question 10**
+
+**Q10.** Quelle méthode SQL est utilisée pour insérer une nouvelle ligne dans une table SQLite via l'API Android ?
+
+📋 **A10.** Choisissez-en un:
+
+* [ ] **(a)** `SQLiteDatabase.insert()`
+* [ ] **(b)** `SQLiteDatabase.add()`
+* [ ] **(c)** `SQLiteDatabase.create()`
+* [ ] **(d)** `SQLiteDatabase.put()`
+
 ## Dépannage
 
 ### workflow (CI)
@@ -84,7 +139,7 @@ Si le workflow GitHub Actions échoue, suivez ces étapes localement avant de re
 
 1) Vérifiez la structure du projet
 
-   * Placez votre application dans le dossier [`application`](/application/) comme demandé.
+   * ~~Placez votre application dans le dossier [`application`](/application/) comme demandé.~~
    * Vérifiez que le fichier `README.md` est à la racine du projet.
 
 2) Formatage du code (Spotless)
